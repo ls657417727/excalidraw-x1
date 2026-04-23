@@ -917,19 +917,11 @@ const _generateElementShape = (
       return shape;
     }
     case "cloud": {
-      const w = element.width;
-      const h = element.height;
-      const radius = Math.min(w, h) / 4;
+      const w = Math.max(element.width, 1);
+      const h = Math.max(element.height, 1);
+      const r = Math.min(w, h) / 5;
 
-      const path = `
-        M ${radius} ${h - radius}
-        Q ${radius} ${h - radius * 2} ${radius * 2} ${h - radius * 2}
-        Q ${radius * 2} ${radius * 0.5} ${radius * 3.5} ${radius * 0.5}
-        Q ${radius * 5} ${radius * 0.5} ${radius * 5.5} ${radius * 2}
-        Q ${radius * 7} ${radius * 1.5} ${radius * 7} ${radius * 3}
-        Q ${radius * 7} ${h - radius * 0.5} ${radius * 5.5} ${h - radius}
-        Z
-      `;
+      const path = `M ${r * 2} ${h - r} Q ${r} ${h - r} ${r} ${h - r * 2.5} Q ${r} ${r * 2} ${r * 3} ${r * 2} Q ${r * 3} ${r} ${r * 5} ${r} Q ${r * 6.5} ${r} ${r * 7} ${r * 1.5} Q ${w - r * 3} ${r} ${w - r * 3} ${r * 2.5} Q ${w - r} ${r * 2.5} ${w - r} ${h - r * 2} Q ${w - r} ${h - r} ${w - r * 2} ${h - r} Z`;
 
       const shape: ElementShapes[typeof element.type] = generator.path(
         path,
