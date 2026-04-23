@@ -3,7 +3,7 @@ import { Emitter, cloneJSON } from "@excalidraw/common";
 import type { ExcalidrawElement } from "@excalidraw/element/types";
 
 import type { AppState } from "../types";
-import type { History } from "../history";
+import { History, HistoryChangedEvent } from "../history";
 
 import {
   PageStorage,
@@ -32,7 +32,7 @@ export class PageManager {
 
   private initialize(): void {
     const storedPages = PageStorage.getPages();
-    
+
     if (storedPages.length === 0) {
       const defaultPage = PageStorage.createDefaultPage();
       this.pages = [defaultPage];
@@ -107,6 +107,9 @@ export class PageManager {
     } else {
       history.clear();
     }
+    history.onHistoryChangedEmitter.trigger(
+      new HistoryChangedEvent(history.isUndoStackEmpty, history.isRedoStackEmpty),
+    );
   }
 
   switchToPage(

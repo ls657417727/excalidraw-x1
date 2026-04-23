@@ -270,8 +270,8 @@ export const PageList: React.FC<PageListProps> = ({
   );
 
   const canDelete = useMemo(() => {
-    return pageManager.getPageCount() > 1;
-  }, [pageManager]);
+    return pages.length > 1;
+  }, [pages.length]);
 
   return (
     <div className={clsx("page-list-panel", { "is-mobile": isMobile })}>
