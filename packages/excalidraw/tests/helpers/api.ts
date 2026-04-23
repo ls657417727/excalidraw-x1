@@ -281,8 +281,11 @@ export class API {
       case "rectangle":
       case "diamond":
       case "ellipse":
+      case "triangle":
+      case "star":
+      case "cloud":
         element = newElement({
-          type: type as "rectangle" | "diamond" | "ellipse",
+          type: type as "rectangle" | "diamond" | "ellipse" | "triangle" | "star" | "cloud",
           ...base,
         });
         break;

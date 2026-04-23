@@ -35,6 +35,7 @@ import {
   getCubicBezierCurveBound,
   getDiamondPoints,
   getElementBounds,
+  getElementLineSegments,
   pointInsideBounds,
 } from "./bounds";
 import {
@@ -458,14 +459,24 @@ export const intersectElementWithLineSegment = (
         offset,
         onlyFirst,
       );
+    case "triangle":
+    case "star":
+    case "cloud":
     case "diamond":
-      return intersectDiamondWithLineSegment(
-        element,
-        elementsMap,
-        line,
-        offset,
-        onlyFirst,
-      );
+      const segments = getElementLineSegments(element, elementsMap);
+      const intersections: GlobalPoint[] = [];
+
+      for (const segment of segments) {
+        const intersection = lineSegmentIntersectionPoints(segment, line);
+        if (intersection) {
+          intersections.push(intersection);
+          if (onlyFirst) {
+            return intersections;
+          }
+        }
+      }
+
+      return intersections;
     case "ellipse":
       return intersectEllipseWithLineSegment(
         element,
