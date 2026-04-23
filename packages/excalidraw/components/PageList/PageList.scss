@@ -2,20 +2,20 @@
 
 .excalidraw {
   .page-list-panel {
+    position: absolute;
+    top: 0;
+    left: 0;
     display: flex;
     flex-direction: column;
     height: 100%;
     width: 200px;
     background: var(--island-bg-color);
     border-right: 1px solid var(--sidebar-border-color);
-    z-index: var(--z-index-sidebar);
+    z-index: var(--zIndex-ui-library);
 
     @media (max-width: 500px) {
-      position: absolute;
-      top: 0;
-      left: 0;
       height: 100vh;
-      z-index: var(--z-index-popup-overlay);
+      z-index: var(--zIndex-popup);
     }
   }
 
@@ -115,7 +115,7 @@
 
   .page-list-context-menu {
     position: fixed;
-    z-index: var(--z-index-popup-overlay);
+    z-index: var(--zIndex-popup);
     background: var(--island-bg-color);
     border-radius: var(--border-radius-lg);
     box-shadow: var(--shadow-lg);
