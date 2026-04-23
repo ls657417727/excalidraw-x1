@@ -1,0 +1,85 @@
+@use "../../css/variables.module" as *;
+
+.excalidraw {
+  .Minimap {
+    position: absolute;
+    bottom: 1rem;
+    right: 1rem;
+    z-index: var(--zIndex-layerUI);
+    display: flex;
+    flex-direction: column;
+    background-color: var(--island-bg-color);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-island);
+    opacity: 0.85;
+    transition: opacity 0.2s ease-in-out, transform 0.2s ease-in-out;
+    pointer-events: auto;
+
+    &:hover {
+      opacity: 1;
+    }
+
+    &--dark {
+      background-color: var(--island-bg-color);
+    }
+
+    &--collapsed {
+      padding: 0.25rem;
+    }
+
+    &--dragging {
+      opacity: 1;
+      cursor: grabbing;
+    }
+
+    &__header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.5rem 0.75rem;
+      border-bottom: 1px solid var(--default-border-color);
+      user-select: none;
+    }
+
+    &__title {
+      font-family: var(--ui-font);
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--text-primary-color);
+    }
+
+    &__toggle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.5rem;
+      height: 1.5rem;
+      padding: 0;
+      border: none;
+      background: transparent;
+      color: var(--text-primary-color);
+      cursor: pointer;
+      border-radius: var(--border-radius-md);
+      transition: background-color 0.15s ease-in-out;
+
+      &:hover {
+        background-color: var(--button-hover-bg);
+      }
+
+      &:active {
+        background-color: var(--button-active-bg);
+      }
+    }
+
+    &__canvas-container {
+      padding: 0.5rem;
+      line-height: 0;
+    }
+
+    &__canvas {
+      border-radius: var(--border-radius-md);
+      cursor: crosshair;
+      image-rendering: pixelated;
+    }
+  }
+}
