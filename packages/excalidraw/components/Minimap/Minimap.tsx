@@ -165,9 +165,10 @@ const drawTextElement = (
   width: number,
   height: number
 ) => {
-  ctx.fillStyle = ctx.strokeStyle;
-  ctx.fillRect(x, y, width, height);
+  ctx.save();
+  ctx.setLineDash([3, 2]);
   ctx.strokeRect(x, y, width, height);
+  ctx.restore();
 };
 
 const Minimap = () => {
