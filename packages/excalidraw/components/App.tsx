@@ -360,6 +360,7 @@ import Library, { distributeLibraryItemsOnSquareGrid } from "../data/library";
 import { restoreAppState, restoreElements } from "../data/restore";
 import { getCenter, getDistance } from "../gesture";
 import { History } from "../history";
+import { PageManager } from "../page";
 import { defaultLang, getLanguage, languages, setLanguage, t } from "../i18n";
 
 import {
@@ -639,6 +640,7 @@ class App extends React.Component<AppProps, AppState> {
   public id: string;
   private store: Store;
   private history: History;
+  public pageManager: PageManager;
   public excalidrawContainerValue: {
     container: HTMLDivElement | null;
     id: string;
@@ -840,6 +842,7 @@ class App extends React.Component<AppProps, AppState> {
 
     this.fonts = new Fonts(this.scene);
     this.history = new History(this.store);
+    this.pageManager = new PageManager();
 
     this.actionManager.registerAll(actions);
     this.actionManager.registerAction(createUndoAction(this.history));
@@ -2177,6 +2180,8 @@ class App extends React.Component<AppProps, AppState> {
                             generateLinkForSelection={
                               this.props.generateLinkForSelection
                             }
+                            pageManager={this.pageManager}
+                            getCurrentHistory={() => this.history}
                           >
                             {this.props.children}
                           </LayerUI>

@@ -12,7 +12,7 @@ import {
 
 import { mutateElement } from "@excalidraw/element";
 
-import { showSelectedShapeActions } from "@excalidraw/element";
+import { showSelectedShapeActions, CaptureUpdateAction } from "@excalidraw/element";
 
 import { ShapeCache } from "@excalidraw/element";
 
@@ -60,12 +60,15 @@ import { ImageExportDialog } from "./ImageExportDialog";
 import { Island } from "./Island";
 import { JSONExportDialog } from "./JSONExportDialog";
 import { LaserPointerButton } from "./LaserPointerButton";
+import { PageList } from "./PageList";
 import { Toast } from "./Toast";
 
 import "./LayerUI.scss";
 import "./Toolbar.scss";
 
 import type { ActionManager } from "../actions/manager";
+import type { History } from "../history";
+import type { PageManager } from "../page";
 
 import type { Language } from "../i18n";
 import type {
@@ -99,6 +102,8 @@ interface LayerUIProps {
   app: AppClassProperties;
   isCollaborating: boolean;
   generateLinkForSelection?: AppProps["generateLinkForSelection"];
+  pageManager: PageManager;
+  getCurrentHistory: () => History;
 }
 
 const DefaultMainMenu: React.FC<{
@@ -158,6 +163,8 @@ const LayerUI = ({
   app,
   isCollaborating,
   generateLinkForSelection,
+  pageManager,
+  getCurrentHistory,
 }: LayerUIProps) => {
   const editorInterface = useEditorInterface();
   const stylesPanelMode = useStylesPanelMode();
@@ -588,14 +595,28 @@ const LayerUI = ({
       )}
       {editorInterface.formFactor !== "phone" && (
         <>
+          <PageList
+            app={app}
+            pageManager={pageManager}
+            getCurrentElements={() => app.scene.getNonDeletedElements()}
+            getCurrentAppState={() => app.state}
+            getCurrentHistory={getCurrentHistory}
+            onPageSwitch={(newElements, newAppState) => {
+              app.updateScene({
+                elements: newElements,
+                appState: newAppState as Pick<AppState, keyof AppState>,
+                captureUpdate: CaptureUpdateAction.NEVER,
+              });
+            }}
+          />
           <div
             className="layer-ui__wrapper"
             style={
               appState.openSidebar &&
               isSidebarDocked &&
               editorInterface.canFitSidebar
-                ? { width: `calc(100% - var(--right-sidebar-width))` }
-                : {}
+                ? { width: `calc(100% - var(--right-sidebar-width) - 200px)` }
+                : { marginLeft: "200px" }
             }
           >
             {renderWelcomeScreen && <tunnels.WelcomeScreenCenterTunnel.Out />}
@@ -656,18 +677,25 @@ const stripIrrelevantAppStateProps = (appState: AppState): UIAppState => {
 };
 
 const areEqual = (prevProps: LayerUIProps, nextProps: LayerUIProps) => {
-  // short-circuit early
   if (prevProps.children !== nextProps.children) {
     return false;
   }
 
-  const { canvas: _pC, appState: prevAppState, ...prev } = prevProps;
-  const { canvas: _nC, appState: nextAppState, ...next } = nextProps;
+  const {
+    canvas: _pC,
+    appState: prevAppState,
+    getCurrentHistory: _pGH,
+    ...prev
+  } = prevProps;
+  const {
+    canvas: _nC,
+    appState: nextAppState,
+    getCurrentHistory: _nGH,
+    ...next
+  } = nextProps;
 
   return (
     isShallowEqual(
-      // asserting AppState because we're being passed the whole AppState
-      // but resolve to only the UI-relevant props
       stripIrrelevantAppStateProps(prevAppState as AppState),
       stripIrrelevantAppStateProps(nextAppState as AppState),
       {
