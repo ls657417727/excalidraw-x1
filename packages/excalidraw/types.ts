@@ -832,6 +832,7 @@ export type AppClassProperties = {
   bindModeHandler: App["bindModeHandler"];
 
   setAppState: App["setAppState"];
+  updateScene: App["updateScene"];
 };
 
 export type PointerDownState = Readonly<{
