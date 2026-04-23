@@ -230,7 +230,10 @@ export const generateRoughOptions = (
     case "iframe":
     case "embeddable":
     case "diamond":
-    case "ellipse": {
+    case "ellipse":
+    case "triangle":
+    case "star":
+    case "cloud": {
       options.fillStyle = element.fillStyle;
       options.fill = isTransparent(element.backgroundColor)
         ? undefined
@@ -875,6 +878,65 @@ const _generateElementShape = (
       );
       return shape;
     }
+    case "triangle": {
+      const w = element.width;
+      const h = element.height;
+      const shape: ElementShapes[typeof element.type] = generator.polygon(
+        [
+          [w / 2, 0],
+          [w, h],
+          [0, h],
+        ],
+        generateRoughOptions(element, false, isDarkMode),
+      );
+      return shape;
+    }
+    case "star": {
+      const w = element.width;
+      const h = element.height;
+      const cx = w / 2;
+      const cy = h / 2;
+      const outerRadiusX = w / 2;
+      const outerRadiusY = h / 2;
+      const innerRadiusX = w / 4;
+      const innerRadiusY = h / 4;
+
+      const points: [number, number][] = [];
+      for (let i = 0; i < 10; i++) {
+        const angle = (i * Math.PI) / 5 - Math.PI / 2;
+        const isOuter = i % 2 === 0;
+        const rX = isOuter ? outerRadiusX : innerRadiusX;
+        const rY = isOuter ? outerRadiusY : innerRadiusY;
+        points.push([cx + rX * Math.cos(angle), cy + rY * Math.sin(angle)]);
+      }
+
+      const shape: ElementShapes[typeof element.type] = generator.polygon(
+        points,
+        generateRoughOptions(element, false, isDarkMode),
+      );
+      return shape;
+    }
+    case "cloud": {
+      const w = element.width;
+      const h = element.height;
+      const radius = Math.min(w, h) / 4;
+
+      const path = `
+        M ${radius} ${h - radius}
+        Q ${radius} ${h - radius * 2} ${radius * 2} ${h - radius * 2}
+        Q ${radius * 2} ${radius * 0.5} ${radius * 3.5} ${radius * 0.5}
+        Q ${radius * 5} ${radius * 0.5} ${radius * 5.5} ${radius * 2}
+        Q ${radius * 7} ${radius * 1.5} ${radius * 7} ${radius * 3}
+        Q ${radius * 7} ${h - radius * 0.5} ${radius * 5.5} ${h - radius}
+        Z
+      `;
+
+      const shape: ElementShapes[typeof element.type] = generator.path(
+        path,
+        generateRoughOptions(element, true, isDarkMode),
+      );
+      return shape;
+    }
     case "line":
     case "arrow": {
       let shape: ElementShapes[typeof element.type];
@@ -1080,6 +1142,9 @@ export const getElementShape = <Point extends GlobalPoint | LocalPoint>(
   switch (element.type) {
     case "rectangle":
     case "diamond":
+    case "triangle":
+    case "star":
+    case "cloud":
     case "frame":
     case "magicframe":
     case "embeddable":
