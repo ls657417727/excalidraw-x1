@@ -34,6 +34,9 @@ import type {
   ExcalidrawRectangleElement,
   ExcalidrawEllipseElement,
   ExcalidrawDiamondElement,
+  ExcalidrawTriangleElement,
+  ExcalidrawStarElement,
+  ExcalidrawCloudElement,
   ExcalidrawTextContainer,
   ExcalidrawTextElementWithContainer,
   ExcalidrawImageElement,
@@ -444,6 +447,12 @@ type Element<T extends DrawingToolName> = T extends "line" | "freedraw"
   ? ExcalidrawEllipseElement
   : T extends "diamond"
   ? ExcalidrawDiamondElement
+  : T extends "triangle"
+  ? ExcalidrawTriangleElement
+  : T extends "star"
+  ? ExcalidrawStarElement
+  : T extends "cloud"
+  ? ExcalidrawCloudElement
   : ExcalidrawElement;
 
 export class UI {

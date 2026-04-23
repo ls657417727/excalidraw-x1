@@ -39,6 +39,7 @@ import { getElementAbsoluteCoords } from "@excalidraw/element";
 import type {
   ElementsMap,
   ExcalidrawBindableElement,
+  ExcalidrawCloudElement,
   ExcalidrawDiamondElement,
   ExcalidrawElement,
   ExcalidrawEllipseElement,
@@ -50,7 +51,9 @@ import type {
   ExcalidrawLinearElement,
   ExcalidrawRectangleElement,
   ExcalidrawSelectionElement,
+  ExcalidrawStarElement,
   ExcalidrawTextElement,
+  ExcalidrawTriangleElement,
 } from "@excalidraw/element/types";
 import type { Curve, LineSegment, Polygon, Radians } from "@excalidraw/math";
 
@@ -105,6 +108,9 @@ export type GeometricShape<Point extends GlobalPoint | LocalPoint> =
 type RectangularElement =
   | ExcalidrawRectangleElement
   | ExcalidrawDiamondElement
+  | ExcalidrawTriangleElement
+  | ExcalidrawStarElement
+  | ExcalidrawCloudElement
   | ExcalidrawFrameLikeElement
   | ExcalidrawEmbeddableElement
   | ExcalidrawImageElement
@@ -132,6 +138,33 @@ export const getPolygonShape = <Point extends GlobalPoint | LocalPoint>(
       pointRotateRads(pointFrom(cx, y + height), center, angle),
       pointRotateRads(pointFrom(x, cy), center, angle),
     );
+  } else if (element.type === "triangle") {
+    data = polygon(
+      pointRotateRads(pointFrom(cx, y), center, angle),
+      pointRotateRads(pointFrom(x + width, y + height), center, angle),
+      pointRotateRads(pointFrom(x, y + height), center, angle),
+    );
+  } else if (element.type === "star") {
+    const outerRadiusX = width / 2;
+    const outerRadiusY = height / 2;
+    const innerRadiusX = width / 4;
+    const innerRadiusY = height / 4;
+
+    const points: Point[] = [];
+    for (let i = 0; i < 10; i++) {
+      const angleRad = (i * Math.PI) / 5 - Math.PI / 2;
+      const isOuter = i % 2 === 0;
+      const rX = isOuter ? outerRadiusX : innerRadiusX;
+      const rY = isOuter ? outerRadiusY : innerRadiusY;
+      points.push(
+        pointRotateRads(
+          pointFrom(cx + rX * Math.cos(angleRad), cy + rY * Math.sin(angleRad)),
+          center,
+          angle,
+        ),
+      );
+    }
+    data = polygonFromPoints(points);
   } else {
     data = polygon(
       pointRotateRads(pointFrom(x, y), center, angle),

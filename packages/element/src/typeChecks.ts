@@ -184,6 +184,9 @@ export const isBindableElement = (
     (element.type === "rectangle" ||
       element.type === "diamond" ||
       element.type === "ellipse" ||
+      element.type === "triangle" ||
+      element.type === "star" ||
+      element.type === "cloud" ||
       element.type === "image" ||
       element.type === "iframe" ||
       element.type === "embeddable" ||
@@ -237,6 +240,9 @@ export const isTextBindableContainer = (
     (element.type === "rectangle" ||
       element.type === "diamond" ||
       element.type === "ellipse" ||
+      element.type === "triangle" ||
+      element.type === "star" ||
+      element.type === "cloud" ||
       isArrowElement(element))
   );
 };
@@ -255,6 +261,9 @@ export const isExcalidrawElement = (
     case "iframe":
     case "embeddable":
     case "ellipse":
+    case "triangle":
+    case "star":
+    case "cloud":
     case "arrow":
     case "freedraw":
     case "line":
@@ -277,7 +286,9 @@ export const isFlowchartNodeElement = (
   return (
     element.type === "rectangle" ||
     element.type === "ellipse" ||
-    element.type === "diamond"
+    element.type === "diamond" ||
+    element.type === "triangle" ||
+    element.type === "star"
   );
 };
 
@@ -309,7 +320,10 @@ export const isUsingAdaptiveRadius = (type: string) =>
   type === "rectangle" ||
   type === "embeddable" ||
   type === "iframe" ||
-  type === "image";
+  type === "image" ||
+  type === "triangle" ||
+  type === "star" ||
+  type === "cloud";
 
 export const isUsingProportionalRadius = (type: string) =>
   type === "line" || type === "arrow" || type === "diamond";
