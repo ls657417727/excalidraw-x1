@@ -307,7 +307,10 @@ const bindLinearElementToElement = (
         switch (startType) {
           case "rectangle":
           case "ellipse":
-          case "diamond": {
+          case "diamond":
+          case "triangle":
+          case "star":
+          case "cloud": {
             startBoundElement = newElement({
               x: startX,
               y: startY,
@@ -383,7 +386,10 @@ const bindLinearElementToElement = (
         switch (endType) {
           case "rectangle":
           case "ellipse":
-          case "diamond": {
+          case "diamond":
+          case "triangle":
+          case "star":
+          case "cloud": {
             endBoundElement = newElement({
               x: endX,
               y: endY,
