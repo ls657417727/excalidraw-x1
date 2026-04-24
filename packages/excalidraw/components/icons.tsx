@@ -2073,6 +2073,26 @@ export const searchIcon = createIcon(
   tablerIconProps,
 );
 
+export const BookmarkIcon = createIcon(
+  <g strokeWidth={1.5}>
+    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+    <path d="M9 4h6a2 2 0 0 1 2 2v14l-5 -3l-5 3v-14a2 2 0 0 1 2 -2z" />
+  </g>,
+  tablerIconProps,
+);
+
+export const BookmarkFilledIcon = createIcon(
+  <g>
+    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+    <path
+      d="M10.425 1.414l-6.585 3.113a1 1 0 0 0 -.575.907v14.493a1 1 0 0 0 1.537 .844l6.41 -3.864l6.695 4.236a1 1 0 0 0 1.47 -.813v-15.083a1 1 0 0 0 -.505 -.868l-7.022 -4.012a2 2 0 0 0 -2.116 .052z"
+      strokeWidth="0"
+      fill="currentColor"
+    />
+  </g>,
+  { width: 24, height: 24 },
+);
+
 // clock-bolt
 export const historyCommandIcon = createIcon(
   <g strokeWidth={1.5}>
