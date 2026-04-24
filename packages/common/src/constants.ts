@@ -438,6 +438,10 @@ export const DEFAULT_SIDEBAR = {
   defaultTab: LIBRARY_SIDEBAR_TAB,
 } as const;
 
+export const BOOKMARKS_SIDEBAR = {
+  name: "bookmarks",
+} as const;
+
 export const LIBRARY_DISABLED_TYPES = new Set([
   "iframe",
   "embeddable",
