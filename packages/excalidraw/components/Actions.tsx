@@ -82,6 +82,7 @@ import {
   DotsHorizontalIcon,
   SelectionIcon,
   pencilIcon,
+  TableIcon,
 } from "./icons";
 
 import { Island } from "./Island";
@@ -1255,6 +1256,13 @@ export const ShapesSwitcher = ({
             Generate
           </div>
           {app.props.aiEnabled !== false && <TTDDialogTriggerTunnel.Out />}
+          <DropdownMenu.Item
+            onSelect={() => app.setOpenDialog({ name: "table" })}
+            icon={TableIcon}
+            data-testid="toolbar-table"
+          >
+            {t("toolBar.table")}
+          </DropdownMenu.Item>
           <DropdownMenu.Item
             onSelect={() => app.setOpenDialog({ name: "ttd", tab: "mermaid" })}
             icon={mermaidLogoIcon}
