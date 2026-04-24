@@ -16,13 +16,15 @@ import {
   updateObject,
 } from "@excalidraw/common";
 
+import type { MarkOptional, Merge } from "@excalidraw/common/utility-types";
+
 import { useUIAppState } from "../context/ui-appState";
 import { atom, useSetAtom } from "../editor-jotai";
 import { useOutsideClick } from "../hooks/useOutsideClick";
 import { useEditorInterface, useExcalidrawSetAppState } from "./App";
 import { BookmarkMenu } from "./BookmarkMenu";
 import { Island } from "./Island";
-import { CloseIcon, pinIcon, pinOffIcon } from "./icons";
+import { CloseIcon, PinIcon } from "./icons";
 
 import "./BookmarkSidebar.scss";
 
@@ -148,7 +150,7 @@ const BookmarkSidebarInner = ({
             onClick={handleDockToggle}
             title={docked ? "取消固定" : "固定侧边栏"}
           >
-            {docked ? pinOffIcon : pinIcon}
+            {docked ? PinIcon : PinIcon}
           </button>
         )}
         <button
@@ -174,7 +176,12 @@ export const BookmarkSidebar = ({
   onStateChange,
   __fallback,
   ...rest
-}: SidebarProps) => {
+}: Merge<
+  MarkOptional<Omit<SidebarProps, "name">, "children">,
+  {
+    onDock?: SidebarProps["onDock"] | false;
+  }
+>) => {
   const appState = useUIAppState();
 
   const refPrevOpenSidebar = useRef(appState.openSidebar);
@@ -218,7 +225,7 @@ export const BookmarkSidebar = ({
       onDock={
         onDock === false || (!onDock && docked != null)
           ? undefined
-          : composeEventHandlers(onDock, (docked) => {
+          : composeEventHandlers(onDock as SidebarProps["onDock"], (docked) => {
               if (docked != null) {
                 // 这里可以添加持久化逻辑
               }

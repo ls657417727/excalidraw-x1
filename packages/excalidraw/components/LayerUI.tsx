@@ -2,6 +2,7 @@ import clsx from "clsx";
 import React from "react";
 
 import {
+  BOOKMARKS_SIDEBAR,
   CLASSES,
   DEFAULT_SIDEBAR,
   TOOL_TYPE,
@@ -21,7 +22,7 @@ import type { NonDeletedExcalidrawElement } from "@excalidraw/element/types";
 import { actionToggleStats } from "../actions";
 import { trackEvent } from "../analytics";
 import { TunnelsContext, useInitializeTunnels } from "../context/tunnels";
-import { UIAppStateContext } from "../context/ui-appState";
+import { UIAppStateContext, useUIAppState } from "../context/ui-appState";
 import { useAtom, useAtomValue } from "../editor-jotai";
 
 import { t } from "../i18n";
@@ -44,10 +45,15 @@ import Footer from "./footer/Footer";
 import { isSidebarDockedAtom } from "./Sidebar/Sidebar";
 import MainMenu from "./main-menu/MainMenu";
 import { ActiveConfirmDialog } from "./ActiveConfirmDialog";
-import { useEditorInterface, useStylesPanelMode } from "./App";
+import {
+  useEditorInterface,
+  useExcalidrawSetAppState,
+  useStylesPanelMode,
+} from "./App";
 import { OverwriteConfirmDialog } from "./OverwriteConfirm/OverwriteConfirm";
-import { sidebarRightIcon } from "./icons";
+import { BookmarkIcon, sidebarRightIcon } from "./icons";
 import { DefaultSidebar } from "./DefaultSidebar";
+import { BookmarkSidebar } from "./BookmarkSidebar";
 import { TTDDialog } from "./TTDDialog/TTDDialog";
 import { Stats } from "./Stats";
 import ElementLinkDialog from "./ElementLinkDialog";
@@ -104,6 +110,18 @@ interface LayerUIProps {
 const DefaultMainMenu: React.FC<{
   UIOptions: AppProps["UIOptions"];
 }> = ({ UIOptions }) => {
+  const setAppState = useExcalidrawSetAppState();
+  const appState = useUIAppState();
+  const isBookmarksOpen = appState.openSidebar?.name === BOOKMARKS_SIDEBAR.name;
+
+  const toggleBookmarksSidebar = () => {
+    setAppState({
+      openSidebar: isBookmarksOpen ? null : { name: BOOKMARKS_SIDEBAR.name },
+      openMenu: null,
+      openPopup: null,
+    });
+  };
+
   return (
     <MainMenu __fallback>
       <MainMenu.DefaultItems.LoadScene />
@@ -117,6 +135,14 @@ const DefaultMainMenu: React.FC<{
       <MainMenu.DefaultItems.SearchMenu />
       <MainMenu.DefaultItems.Help />
       <MainMenu.DefaultItems.ClearCanvas />
+      <MainMenu.Separator />
+      <MainMenu.Item
+        icon={BookmarkIcon}
+        onSelect={toggleBookmarksSidebar}
+        selected={isBookmarksOpen}
+      >
+        视角书签
+      </MainMenu.Item>
       <MainMenu.Separator />
       <MainMenu.Group title="Excalidraw links">
         <MainMenu.DefaultItems.Socials />
@@ -435,18 +461,21 @@ const LayerUI = ({
 
   const renderSidebars = () => {
     return (
-      <DefaultSidebar
-        __fallback
-        onDock={(docked) => {
-          trackEvent(
-            "sidebar",
-            `toggleDock (${docked ? "dock" : "undock"})`,
-            `(${
-              editorInterface.formFactor === "phone" ? "mobile" : "desktop"
-            })`,
-          );
-        }}
-      />
+      <>
+        <DefaultSidebar
+          __fallback
+          onDock={(docked) => {
+            trackEvent(
+              "sidebar",
+              `toggleDock (${docked ? "dock" : "undock"})`,
+              `(${
+                editorInterface.formFactor === "phone" ? "mobile" : "desktop"
+              })`,
+            );
+          }}
+        />
+        <BookmarkSidebar __fallback />
+      </>
     );
   };
 

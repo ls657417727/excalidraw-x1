@@ -152,11 +152,13 @@ const BookmarkItem = ({
         />
         <div className="bookmark-item__actions">
           <ButtonIcon
+            standalone
             icon={checkIcon}
             title="保存"
             onClick={() => onSaveEdit(bookmark.id, editName || DEFAULT_BOOKMARK_NAME)}
           />
           <ButtonIcon
+            standalone
             icon={CloseIcon}
             title="取消"
             onClick={onCancelEdit}
@@ -187,6 +189,7 @@ const BookmarkItem = ({
       </div>
       <div className="bookmark-item__actions">
         <ButtonIcon
+          standalone
           icon={pencilIcon}
           title="重命名"
           onClick={(e) => {
@@ -195,6 +198,7 @@ const BookmarkItem = ({
           }}
         />
         <ButtonIcon
+          standalone
           icon={TrashIcon}
           title="删除"
           onClick={(e) => {

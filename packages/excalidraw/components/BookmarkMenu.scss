@@ -16,7 +16,8 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  width: 100%;
+  width: 100% !important;
+  --button-width: 100%;
   padding: 10px 16px;
   border-radius: 8px;
   background: var(--color-primary);

@@ -1,6 +1,6 @@
 import clsx from "clsx";
 
-import { THEME } from "@excalidraw/common";
+import { BOOKMARKS_SIDEBAR, THEME } from "@excalidraw/common";
 
 import type { Theme } from "@excalidraw/element/types";
 
@@ -48,6 +48,7 @@ import {
 } from "../icons";
 import {
   boltIcon,
+  BookmarkIcon,
   DeviceDesktopIcon,
   ExportIcon,
   ExportImageIcon,
@@ -635,3 +636,29 @@ Preferences.ToggleViewMode = PreferencesToggleViewModeItem;
 Preferences.ToggleElementProperties = PreferencesToggleElementPropertiesItem;
 
 Preferences.displayName = "Preferences";
+
+export const ViewportBookmarks = () => {
+  const setAppState = useExcalidrawSetAppState();
+  const appState = useUIAppState();
+
+  const isBookmarksOpen = appState.openSidebar?.name === BOOKMARKS_SIDEBAR.name;
+
+  const toggleBookmarksSidebar = () => {
+    setAppState({
+      openSidebar: isBookmarksOpen ? null : { name: BOOKMARKS_SIDEBAR.name },
+      openMenu: null,
+      openPopup: null,
+    });
+  };
+
+  return (
+    <DropdownMenuItem
+      icon={BookmarkIcon}
+      onSelect={toggleBookmarksSidebar}
+      selected={isBookmarksOpen}
+    >
+      视角书签
+    </DropdownMenuItem>
+  );
+};
+ViewportBookmarks.displayName = "ViewportBookmarks";
