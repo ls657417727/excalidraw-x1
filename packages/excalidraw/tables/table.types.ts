@@ -8,6 +8,7 @@ export type TableConfig = {
   hasHeader: boolean;
   cellWidth: number;
   cellHeight: number;
+  headerHeight: number;
   borderColor: string;
   headerBgColor: string;
   cellBgColor: string;
@@ -19,6 +20,7 @@ export const DEFAULT_TABLE_CONFIG: TableConfig = {
   hasHeader: true,
   cellWidth: 120,
   cellHeight: 60,
+  headerHeight: 40,
   borderColor: "#000000",
   headerBgColor: "#f0f0f0",
   cellBgColor: "#ffffff",

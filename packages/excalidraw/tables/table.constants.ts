@@ -21,6 +21,7 @@ export const commonTableProps = {
 
 export const DEFAULT_CELL_WIDTH = 120;
 export const DEFAULT_CELL_HEIGHT = 60;
+export const DEFAULT_HEADER_HEIGHT = 40;
 export const DEFAULT_ROWS = 3;
 export const DEFAULT_COLS = 3;
 export const DEFAULT_HAS_HEADER = true;

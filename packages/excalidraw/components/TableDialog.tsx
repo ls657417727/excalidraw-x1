@@ -59,9 +59,8 @@ export const TableDialog = ({
             <input
               type="number"
               min="1"
-              max="20"
               value={config.rows}
-              onChange={(e) => handleConfigChange("rows", Math.min(20, Math.max(1, parseInt(e.target.value) || 1)))}
+              onChange={(e) => handleConfigChange("rows", Math.max(1, parseInt(e.target.value) || 1))}
               className="TableDialog__input"
             />
           </div>
@@ -73,9 +72,8 @@ export const TableDialog = ({
             <input
               type="number"
               min="1"
-              max="10"
               value={config.cols}
-              onChange={(e) => handleConfigChange("cols", Math.min(10, Math.max(1, parseInt(e.target.value) || 1)))}
+              onChange={(e) => handleConfigChange("cols", Math.max(1, parseInt(e.target.value) || 1))}
               className="TableDialog__input"
             />
           </div>
