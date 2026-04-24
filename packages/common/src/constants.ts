@@ -431,6 +431,7 @@ export const DEFAULT_ELEMENT_PROPS: {
 
 export const LIBRARY_SIDEBAR_TAB = "library";
 export const CANVAS_SEARCH_TAB = "search";
+export const BOOKMARKS_SIDEBAR_TAB = "bookmarks";
 
 export const DEFAULT_SIDEBAR = {
   name: "default",
@@ -465,9 +466,9 @@ export const TOOL_TYPE = {
 
 export const EDITOR_LS_KEYS = {
   OAI_API_KEY: "excalidraw-oai-api-key",
-  // legacy naming (non)scheme
   MERMAID_TO_EXCALIDRAW: "mermaid-to-excalidraw",
   PUBLISH_LIBRARY: "publish-library-data",
+  VIEWPORT_BOOKMARKS: "excalidraw-viewport-bookmarks",
 } as const;
 
 /**
