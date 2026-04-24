@@ -7,6 +7,13 @@
     "chartType_line": "Line chart",
     "chartType_radar": "Radar chart",
     "chartType_plaintext": "Plain text",
+    "insertTable": "Insert Table",
+    "tableRows": "Rows",
+    "tableColumns": "Columns",
+    "tableHasHeader": "Include header row",
+    "tableBorderColor": "Border color",
+    "tableHeaderBgColor": "Header background",
+    "tableCellBgColor": "Cell background",
     "selectAll": "Select all",
     "multiSelect": "Add element to selection",
     "moveCanvas": "Move canvas",
@@ -255,6 +262,7 @@
     "publishLibrary": "Rename or publish",
     "submit": "Submit",
     "confirm": "Confirm",
+    "insert": "Insert",
     "embeddableInteractionButton": "Click to interact"
   },
   "alerts": {
@@ -331,7 +339,8 @@
     "hand": "Hand (panning tool)",
     "extraTools": "More tools",
     "mermaidToExcalidraw": "Mermaid to Excalidraw",
-    "convertElementType": "Toggle shape type"
+    "convertElementType": "Toggle shape type",
+    "table": "Table"
   },
   "element": {
     "rectangle": "Rectangle",
